@@ -59,6 +59,7 @@ def view_email(
             raw_email = data[0][1]
             email_message = email.message_from_bytes(raw_email)
             body, type = extract_body(email_message)
+            mail.logout()
             return {
                 "subject": email_message["Subject"],
                 "from": email_message["From"],
