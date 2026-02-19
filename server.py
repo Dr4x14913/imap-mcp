@@ -182,14 +182,14 @@ def check_unseen(
 
 @mcp.tool
 def search_emails(
-    impa4_query: Annotated[str, Field(description="Imap4 query composed of criteriosn and values")],
+    imap4_query: Annotated[str, Field(description="Imap4 query composed of criteriosn and values")],
     mailbox: Annotated[str, Field(description="IMAP mailbox to search", default="INBOX")] = "INBOX"
 ) -> dict:
     """
     Search for emails based on a criterion and value.
 
     Args:
-        impa4_query: criterions and values to match the criterions.
+        imap4_query: criterions and values to match the criterions.
         mailbox: IMAP mailbox to search (default: "INBOX").
 
     criterion availables:  ["ALL", "ANSWERED", "BCC", "BEFORE", "BODY", "CC", "DELETED", "DRAFT", "FLAGGED", "FROM", "HEADER", "KEYWORD", "LARGER", "NEW", "NOT", "OLD", "ON", "OR", "RECENT", "SEEN", "SENTBEFORE", "SENTON", "SENDSINCE", "SINCE", "SMALLER", "SUBJECT", "TEXT", "TO", "UID", "UNANSWERED", "UNDELETED", "UNDRAFT", "UNFLAGGED", "UNKEYWORD", "UNSEEN"]
@@ -204,7 +204,7 @@ def search_emails(
         mail.login(USER, PASSWORD)
         mail.select(mailbox, readonly=True)
 
-        status, messages = mail.search(None, f'({impa4_query})')
+        status, messages = mail.search(None, f'({imap4_query})')
         if status != "OK":
             return ["No matching emails found."]
 
